@@ -81,14 +81,20 @@ nav.top .btn { min-height: 44px; padding: 0 16px; font-size: 0.94rem; white-spac
 .beats { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 24px; }
 .beats strong { display: block; font-weight: 600; font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.2; letter-spacing: -0.025em; }
 .beats span { color: var(--ink-2); font-size: 1.1rem; }
-.play .show > .wrap { grid-template-rows: var(--stage) 420vh; }
+.play .show { --ch: min(calc(var(--stage) - 24px), 820px, calc(0.633 * (min(1240px, 100vw) - 80px))); }
+.play .show > .wrap { grid-template-rows: var(--stage) 380vh; }
 .play .pitch { min-height: 0; }
 .play .film { grid-area: 1 / 2 / span 2; align-self: start; position: sticky; top: 60px; height: var(--stage); display: grid; place-items: center; }
-.play .film .still, .play .film canvas { grid-area: 1 / 1; position: static; width: auto; height: auto; max-width: 126%; max-height: min(calc(var(--stage) - 24px), 820px); }
-.play .tale { grid-area: 2 / 1; align-self: start; position: sticky; top: 60px; height: var(--stage); padding-block: 0 24px; display: flex; flex-direction: column; justify-content: center; }
-.play .beats li { opacity: 0.3; transition: opacity 400ms var(--out); }
-.play .beats li.on { opacity: 1; }
-.beats strong { transition: color 400ms var(--out); }
+.play .film .still, .play .film canvas { grid-area: 1 / 1; position: static; width: auto; max-width: none; height: var(--ch); }
+/* The ball rolls first and lands. Then the line beside it, at the same height, comes up. Never both at once. */
+.play .tale { grid-area: 2 / 1; align-self: start; position: sticky; top: 60px; height: var(--stage); padding: 0; }
+.play .tale h2 { position: absolute; top: clamp(12px, 4vh, 48px); font-size: clamp(1.3rem, 3.4vh, 1.9rem); letter-spacing: -0.025em; max-width: none; color: var(--ink-2); }
+.play .beats { margin: 0; display: block; }
+.play .beats li { position: absolute; left: 0; top: calc((var(--stage) - var(--ch)) / 2 + var(--ch) * var(--y)); }
+.play .beats strong { font-size: clamp(1.75rem, 3.5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.035em; white-space: nowrap; margin-top: -0.55em; color: var(--ink-3); transform: scale(0.54); transform-origin: 0 50%; transition: transform 200ms var(--out), color 200ms var(--out); }
+.play .beats span { display: block; margin-top: 8px; font-size: 1.25rem; opacity: 0; transform: translateY(8px); transition: opacity 160ms var(--out); }
+.play .beats li.on strong { color: var(--ink); transform: none; transition-duration: 420ms; }
+.play .beats li.on span { opacity: 1; transform: none; transition: opacity 420ms 120ms var(--out), transform 420ms 120ms var(--out); }
 .play .beats li:last-child.on strong { color: var(--marigold); }
 
 .facts { list-style: none; margin: 0; padding: 72px 0 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
@@ -170,14 +176,17 @@ footer.site a:hover { color: var(--ink); }
   .film { grid-area: 2 / 1; width: min(100%, 560px); justify-self: center; }
   .tale { grid-area: 3 / 1; }
   .tale h2 { max-width: none; font-size: clamp(1.7rem, 6vw, 3rem); }
-  .play .show { --film: calc(var(--stage) - 210px); }
-  .play .show > .wrap { grid-template-rows: auto 360vh; }
+  header.site { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .play .show { --ch: min(calc(var(--stage) - 236px), calc(1.131 * 100vw), 640px); }
+  .play .show > .wrap { grid-template-rows: auto 380vh; }
   .play .pitch { min-height: 0; }
-  .play .film { grid-area: 2 / 1; height: var(--film); margin-bottom: 210px; }
-  .play .film .still, .play .film canvas { max-width: 100%; max-height: calc(var(--film) - 16px); }
-  .play .tale { grid-area: 2 / 1; top: calc(60px + var(--film)); height: 210px; margin-top: var(--film); justify-content: flex-start; padding-block: 8px 0; }
-  .play .beats { margin-top: 16px; gap: 0; }
-  .play .beats li { grid-area: 1 / 1; opacity: 0; }
+  .play .film { grid-area: 2 / 1; height: calc(var(--ch) + 64px); padding-top: 64px; margin-bottom: calc(var(--stage) - var(--ch) - 64px); }
+  .play .tale { grid-area: 2 / 1; width: 100%; }
+  .play .tale h2 { top: 20px; font-size: 1.25rem; }
+  .play .beats li { top: calc(var(--ch) + 80px); right: 0; opacity: 0; transform: translateY(28px); transition: opacity 160ms var(--out), transform 0ms 160ms; }
+  .play .beats li.on { opacity: 1; transform: none; transition: opacity 380ms var(--out), transform 480ms var(--out); }
+  .play .beats strong, .play .beats li.on strong { font-size: clamp(1.75rem, 8vw, 3rem); white-space: normal; text-wrap: balance; margin-top: 0; transform: none; transition: none; color: var(--ink); }
+  .play .beats span, .play .beats li.on span { font-size: 1.15rem; opacity: 1; transform: none; transition: none; }
   .g-card { grid-template-columns: minmax(0, 1fr); }
   .problem:nth-child(n) { grid-column: 1 / -1; }
   .own-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -238,7 +247,7 @@ footer.site a:hover { color: var(--ink); }
         <a class="btn ghost" href="#how">How it works</a>
       </div>
       </div>
-      <!-- One object for the first screen and the story. To swap it: new frames in img/roll and these numbers. stops = the frame where the ball rests at each of the four lines. -->
+      <!-- One object for the first screen and the story. To swap it: new frames in img/roll these numbers, and --y on each line below. stops = the frame where the ball rests at each line; --y = how far down the picture it rests. -->
       <div class="film" data-dir="img/roll/" data-count="141" data-stops="20,58,102,140">
         <img class="still" src="img/roll/000.webp" width="960" height="1086" alt="The Samastik logo as a metal object: one path from a marigold start point, through two steps, to an end point" fetchpriority="high">
         <canvas width="960" height="1086" aria-hidden="true"></canvas>
@@ -246,10 +255,10 @@ footer.site a:hover { color: var(--ink); }
       <div class="tale">
         <h2 id="story-h">One enquiry, start to finish.</h2>
         <ol class="beats">
-        <li><strong>A new enquiry comes in.</strong><span>"Can you quote for a weekly clean?"</span></li>
-        <li><strong>Answered in minutes.</strong><span>With a price from your own rate card.</span></li>
-        <li><strong>Followed up until it's a yes.</strong><span>Then booked in, with a reminder the day before.</span></li>
-        <li><strong>Invoice sent.</strong><span>As soon as the job is marked done.</span></li>
+        <li style="--y: 0.179"><strong>A new enquiry comes in.</strong><span>"Can you quote for a weekly clean?"</span></li>
+        <li style="--y: 0.361"><strong>Answered in minutes.</strong><span>With a price from your own rate card.</span></li>
+        <li style="--y: 0.659"><strong>Followed up until it's a yes.</strong><span>Then booked in, with a reminder the day before.</span></li>
+        <li style="--y: 0.814"><strong>Invoice sent.</strong><span>As soon as the job is marked done.</span></li>
       </ol>
       </div>
     </div>
@@ -544,28 +553,24 @@ footer.site a:hover { color: var(--ink); }
     if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rise'); seen.observe(el); }
   });
 
-  // One object, scrubbed by scroll. The shown frame glides towards the scroll position, so wheel clicks don't step.
-  // Without the frames, the still image and the full list stay.
+  // One object, four stops. Scrolling picks the stop, the ball rolls there at its own steady pace, and the line
+  // changes only once it has landed. Without the frames, the still image and the full list stay.
   var root = document.documentElement, show = document.querySelector('.show'), film = show.querySelector('.film');
   if (innerHeight < 560) return;
   root.classList.add('play');
   var pitch = show.querySelector('.pitch'), canvas = film.querySelector('canvas'), ctx = canvas.getContext('2d');
   var beats = [].slice.call(show.querySelectorAll('.beats li'));
   var stops = film.dataset.stops.split(',').map(Number), last = film.dataset.count - 1;
-  var small = innerWidth <= 620, step = small ? 2 : 1, dir = film.dataset.dir + (small ? 's/' : '');
+  var small = innerWidth <= 620, step = 1, dir = film.dataset.dir + (small ? 's/' : '');
   if (small) { canvas.width = 640; canvas.height = 724; }
-  // [scroll share, stop]: the ball rests briefly at each line and rolls between them
-  var keys = [[0, 0], [0.06, 0], [0.31, 1], [0.37, 1], [0.64, 2], [0.7, 2], [0.93, 3], [1, 3]];
-  var images = {}, bitmaps = {}, cur = 0, goal = 0, drawn = -1, dirn = 1, then = 0, running = false, dead = false, misses = 0, pad = 14;
+  var images = {}, bitmaps = {}, cur = 0, speed = 0, at = 0, roll = null, drawn = -1, dirn = 1, then = 0, running = false, dead = false, misses = 0, pad = 16;
 
-  function aim() {
+  // Which stop the scroll position asks for, and how far the first screen has scrolled away (0 to 1)
+  function where() {
     var y = 60 - show.getBoundingClientRect().top, lead = pitch.offsetHeight, run = show.offsetHeight - lead - (innerHeight - 60);
-    if (y <= lead) return stops[0] * Math.max(0, y / lead);
-    var p = Math.min(1, (y - lead) / run), i = 1;
-    while (i < keys.length - 1 && p > keys[i][0]) i++;
-    var a = keys[i - 1], b = keys[i], k = (p - a[0]) / (b[0] - a[0]);
-    k = 0.5 * k + 0.5 * k * k * (3 - 2 * k);
-    return stops[a[1]] + (stops[b[1]] - stops[a[1]]) * k;
+    var p = (y - lead) / run * stops.length, n = Math.max(0, Math.min(stops.length - 1, Math.floor(p)));
+    if (n !== at && Math.abs(p - (n > at ? n : n + 1)) < 0.06) n = at; // no flicker on a boundary
+    return { stop: n, lead: Math.max(0, Math.min(1, y / lead)) };
   }
   function name(f) { return dir + ('00' + f).slice(-3) + '.webp'; }
   function fail() { dead = true; root.classList.remove('play', 'ready'); }
@@ -595,25 +600,41 @@ footer.site a:hover { color: var(--ink); }
       if (drawn < 0) root.classList.add('ready');
       drawn = best;
     }
-    var on = 0;
-    for (k = 1; k < stops.length; k++) if (cur > stops[k] - 0.4 * (stops[k] - stops[k - 1])) on = k;
-    beats.forEach(function (li, i) { li.classList.toggle('on', i === on); });
+  }
+  function light(i) { beats.forEach(function (li, k) { li.classList.toggle('on', k === i); }); }
+  // Start from the current place and speed, so a change of direction mid-roll stays smooth
+  function send(n) {
+    var hops = Math.max(1, Math.abs(stops[n] - cur) / 40);
+    at = n; light(-1);
+    roll = { from: cur, to: stops[n], v: speed, ms: 700 + 250 * hops, t: 0 };
+    dirn = roll.to > cur ? 1 : -1;
   }
   function tick(now) {
     if (dead) return;
-    var dt = Math.min(50, now - then); then = now;
-    var gap = goal - cur;
-    if (gap) dirn = gap > 0 ? 1 : -1;
-    cur = Math.abs(gap) < 0.05 ? goal : cur + gap * (1 - Math.exp(-dt / 120));
+    var dt = Math.min(50, now - then), w = where(), was = cur; then = now;
+    if (w.stop !== at) send(w.stop);
+    if (roll) {
+      roll.t += dt;
+      var u = Math.min(1, roll.t / roll.ms), u2 = u * u, u3 = u2 * u;
+      cur = roll.from * (2 * u3 - 3 * u2 + 1) + roll.v * roll.ms * (u3 - 2 * u2 + u) + roll.to * (3 * u2 - 2 * u3);
+      cur = Math.max(0, Math.min(last, cur));
+      if (u >= 0.94) light(at);
+      if (u === 1) roll = null;
+    } else if (at === 0) {
+      var goal = stops[0] * w.lead, gap = goal - cur;
+      dirn = gap < 0 ? -1 : 1;
+      cur = Math.abs(gap) < 0.05 ? goal : cur + gap * (1 - Math.exp(-dt / 120));
+    }
+    speed = dt ? (cur - was) / dt : 0;
     paint();
-    running = cur !== goal;
+    running = !!roll || cur !== was;
     if (running) requestAnimationFrame(tick);
   }
   function wake() { if (!running) { running = true; then = performance.now() - 16; requestAnimationFrame(tick); } }
-  function moved() { goal = aim(); if (goal !== cur) wake(); }
-  addEventListener('scroll', moved, { passive: true });
-  addEventListener('resize', moved);
-  cur = goal = aim();
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', wake);
+  // Opened part-way down the page: start at the right stop, no roll
+  var begin = where(); at = begin.stop; cur = at ? stops[at] : stops[0] * begin.lead; light(at);
   wake();
   // Fetch the rest in order once the page itself is up
   addEventListener('load', function () {
