@@ -62,34 +62,39 @@ nav.top a.link { color: var(--ink-2); text-decoration: none; transition: color v
 nav.top a.link:hover { color: var(--ink); }
 nav.top .btn { min-height: 44px; padding: 0 16px; font-size: 0.94rem; white-space: nowrap; }
 
-.hero .wrap { padding-block: 24px 96px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 32px; align-items: center; }
-.pitch { position: relative; z-index: 1; }
-.hero h1 { font-size: clamp(2.9rem, 6.7vw, 6rem); line-height: 1; letter-spacing: -0.05em; margin-top: 16px; white-space: nowrap; }
-.hero h1 .yes { display: block; color: var(--marigold); }
-.hero .lede { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--ink-2); max-width: 38ch; margin-top: 28px; }
+/* First screen and story share one object. The headline scrolls away, the story takes its place, the object stays pinned. */
+.pitch, .tale { position: relative; z-index: 1; }
+.show { overflow-x: clip; --stage: calc(100vh - 60px); --stage: calc(100svh - 60px); }
+.show > .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 32px; }
+.pitch { grid-area: 1 / 1; min-height: min(var(--stage), 860px); display: flex; flex-direction: column; justify-content: center; padding-block: 32px 64px; }
+.pitch h1 { font-size: clamp(2.9rem, 6.7vw, 6rem); line-height: 1; letter-spacing: -0.05em; margin-top: 16px; white-space: nowrap; }
+.pitch h1 .yes { display: block; color: var(--marigold); }
+.pitch .lede { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--ink-2); max-width: 38ch; margin-top: 28px; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
-.object { display: block; width: 100%; height: auto; }
-.facts { grid-column: 1 / -1; list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.film { grid-area: 1 / 2; align-self: center; position: relative; }
+.film .still, .film canvas { display: block; width: 100%; height: auto; }
+.film canvas { position: absolute; inset: 0; height: 100%; opacity: 0; }
+.ready .film canvas { opacity: 1; }
+.ready .film .still { visibility: hidden; }
+.tale { grid-area: 2 / 1 / auto / span 2; padding-block: 48px; }
+.tale h2 { font-size: clamp(2.1rem, 4.3vw, 3.5rem); max-width: 11ch; }
+.beats { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 24px; }
+.beats strong { display: block; font-weight: 600; font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.2; letter-spacing: -0.025em; }
+.beats span { color: var(--ink-2); font-size: 1.1rem; }
+.play .show > .wrap { grid-template-rows: var(--stage) 420vh; }
+.play .pitch { min-height: 0; }
+.play .film { grid-area: 1 / 2 / span 2; align-self: start; position: sticky; top: 60px; height: var(--stage); display: grid; place-items: center; }
+.play .film .still, .play .film canvas { grid-area: 1 / 1; position: static; width: auto; height: auto; max-width: 126%; max-height: min(calc(var(--stage) - 24px), 820px); }
+.play .tale { grid-area: 2 / 1; align-self: start; position: sticky; top: 60px; height: var(--stage); padding-block: 0 24px; display: flex; flex-direction: column; justify-content: center; }
+.play .beats li { opacity: 0.3; transition: opacity 400ms var(--out); }
+.play .beats li.on { opacity: 1; }
+.beats strong { transition: color 400ms var(--out); }
+.play .beats li:last-child.on strong { color: var(--marigold); }
+
+.facts { list-style: none; margin: 0; padding: 72px 0 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .facts li { display: grid; gap: 4px; align-content: start; }
 .facts .num { font-weight: 600; font-size: 1.35rem; letter-spacing: -0.015em; }
 .facts .what { color: var(--ink-2); max-width: 32ch; text-wrap: balance; }
-
-/* One enquiry: the object stays put and the ball travels the logo while the four lines light up */
-.story { position: relative; }
-.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: center; padding-block: 64px; }
-.stage h2 { grid-column: 1 / -1; }
-.stage canvas, .stage .still { display: block; width: 100%; height: auto; max-height: 64vh; object-fit: contain; }
-.stage canvas { display: none; }
-.beats { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
-.beats strong { display: block; font-weight: 600; font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.15; letter-spacing: -0.03em; }
-.beats span { color: var(--ink-2); font-size: 1.15rem; }
-.play .story { height: 380vh; }
-.play .stage { position: sticky; top: 60px; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); align-content: center; padding-block: 24px; }
-.ready .stage canvas { display: block; }
-.ready .stage .still { display: none; }
-.play .beats li { opacity: 0.28; transition: opacity 320ms var(--out); }
-.play .beats li.on { opacity: 1; }
-.play .beats li:last-child.on strong { color: var(--marigold); }
 
 .guarantee .wrap { padding-block: 64px; }
 .g-card { background: var(--tile); border-radius: 20px; padding: clamp(28px, 6vw, 80px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 64px; align-items: end; }
@@ -159,9 +164,20 @@ footer.site a:hover { color: var(--ink); }
 .rise.in { opacity: 1; transform: none; transition: opacity 500ms var(--out), transform 500ms var(--out); }
 
 @media (max-width: 940px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 48px 64px; }
-  .hero h1 { font-size: clamp(2.6rem, 12vw, 6rem); }
-  .object { width: min(100%, 560px); margin: 8px auto 0; }
+  .show > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .pitch { min-height: 0; padding-block: 40px 24px; }
+  .pitch h1 { font-size: clamp(2.6rem, 12vw, 6rem); }
+  .film { grid-area: 2 / 1; width: min(100%, 560px); justify-self: center; }
+  .tale { grid-area: 3 / 1; }
+  .tale h2 { max-width: none; font-size: clamp(1.7rem, 6vw, 3rem); }
+  .play .show { --film: calc(var(--stage) - 210px); }
+  .play .show > .wrap { grid-template-rows: auto 360vh; }
+  .play .pitch { min-height: 0; }
+  .play .film { grid-area: 2 / 1; height: var(--film); margin-bottom: 210px; }
+  .play .film .still, .play .film canvas { max-width: 100%; max-height: calc(var(--film) - 16px); }
+  .play .tale { grid-area: 2 / 1; top: calc(60px + var(--film)); height: 210px; margin-top: var(--film); justify-content: flex-start; padding-block: 8px 0; }
+  .play .beats { margin-top: 16px; gap: 0; }
+  .play .beats li { grid-area: 1 / 1; opacity: 0; }
   .g-card { grid-template-columns: minmax(0, 1fr); }
   .problem:nth-child(n) { grid-column: 1 / -1; }
   .own-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -173,11 +189,6 @@ footer.site a:hover { color: var(--ink); }
   .tab { min-height: 44px; font-size: 1rem; background: var(--tile); padding: 0 14px; }
   .tab[aria-selected="true"] { background: var(--ink); color: #000; }
   nav.top a.link { display: none; }
-  .stage { grid-template-columns: minmax(0, 1fr); }
-  .play .story { height: 320vh; }
-  .stage canvas, .stage .still { max-height: 48vh; }
-  .play .beats { gap: 0; }
-  .play .beats li { grid-area: 1 / 1; opacity: 0; }
 }
 @media (max-width: 620px) {
   .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
@@ -216,7 +227,7 @@ footer.site a:hover { color: var(--ink); }
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-h">
+  <section class="show" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="pitch">
       <p class="eyebrow">Automation and AI for small businesses</p>
@@ -227,25 +238,30 @@ footer.site a:hover { color: var(--ink); }
         <a class="btn ghost" href="#how">How it works</a>
       </div>
       </div>
-      <img class="object" src="img/object.webp" width="1200" height="1440" alt="The Samastik logo as a metal object: one path from a start point, through two steps, to a marigold end point" fetchpriority="high">
-      <ul class="facts">
-        <li><span class="num">Free</span><span class="what">30-minute call to see where automation would help most</span></li>
-        <li><span class="num">Flat fee</span><span class="what">for a one-week Workflow Map, credited toward the build</span></li>
-        <li><span class="num">100%</span><span class="what">yours: everything runs in accounts in your name</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="story" aria-labelledby="story-h">
-    <div class="wrap stage">
-      <h2 id="story-h">One enquiry, start to finish.</h2>
-      <div class="film" aria-hidden="true"><img class="still" src="img/object.webp" width="1200" height="1440" alt="" loading="lazy"><canvas width="760" height="860"></canvas></div>
-      <ol class="beats">
+      <!-- One object for the first screen and the story. To swap it: new frames in img/roll and these numbers. stops = the frame where the ball rests at each of the four lines. -->
+      <div class="film" data-dir="img/roll/" data-count="141" data-stops="20,58,102,140">
+        <img class="still" src="img/roll/000.webp" width="960" height="1086" alt="The Samastik logo as a metal object: one path from a marigold start point, through two steps, to an end point" fetchpriority="high">
+        <canvas width="960" height="1086" aria-hidden="true"></canvas>
+      </div>
+      <div class="tale">
+        <h2 id="story-h">One enquiry, start to finish.</h2>
+        <ol class="beats">
         <li><strong>A new enquiry comes in.</strong><span>"Can you quote for a weekly clean?"</span></li>
         <li><strong>Answered in minutes.</strong><span>With a price from your own rate card.</span></li>
         <li><strong>Followed up until it's a yes.</strong><span>Then booked in, with a reminder the day before.</span></li>
         <li><strong>Invoice sent.</strong><span>As soon as the job is marked done.</span></li>
       </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="At a glance">
+    <div class="wrap">
+      <ul class="facts">
+        <li><span class="num">Free</span><span class="what">30-minute call to see where automation would help most</span></li>
+        <li><span class="num">Flat fee</span><span class="what">for a one-week Workflow Map, credited toward the build</span></li>
+        <li><span class="num">100%</span><span class="what">yours: everything runs in accounts in your name</span></li>
+      </ul>
     </div>
   </section>
 
@@ -528,39 +544,83 @@ footer.site a:hover { color: var(--ink); }
     if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rise'); seen.observe(el); }
   });
 
-  // Scroll moves the ball along the logo. Without the frames, the still image and full list stay.
-  var story = document.querySelector('.story'), canvas = story.querySelector('canvas'), ctx = canvas.getContext('2d');
-  var beats = [].slice.call(story.querySelectorAll('.beats li'));
-  var root = document.documentElement;
+  // One object, scrubbed by scroll. The shown frame glides towards the scroll position, so wheel clicks don't step.
+  // Without the frames, the still image and the full list stay.
+  var root = document.documentElement, show = document.querySelector('.show'), film = show.querySelector('.film');
   if (innerHeight < 560) return;
   root.classList.add('play');
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
-  var N = 41, stops = [0, 0.317, 0.683, 1], frames = [], drawn = -1, queued = false;
-  function draw() {
-    queued = false;
-    var box = story.getBoundingClientRect(), run = box.height - innerHeight;
-    var p = Math.min(1, Math.max(0, -box.top / run)) * 4, b = Math.min(3, Math.floor(p)), t = stops[b];
-    // Each beat holds, then the ball rolls on to the next stop
-    if (b < 3) { var k = Math.max(0, (p - b - 0.45) / 0.55); k = k * k * (3 - 2 * k); t += (stops[b + 1] - t) * k; if (k > 0.6) b++; }
-    beats.forEach(function (li, i) { li.classList.toggle('on', i === b); });
-    var f = Math.round(t * (N - 1));
-    if (f !== drawn && frames[f]) { ctx.drawImage(frames[f], 0, 0); drawn = f; }
+  var pitch = show.querySelector('.pitch'), canvas = film.querySelector('canvas'), ctx = canvas.getContext('2d');
+  var beats = [].slice.call(show.querySelectorAll('.beats li'));
+  var stops = film.dataset.stops.split(',').map(Number), last = film.dataset.count - 1;
+  var small = innerWidth <= 620, step = small ? 2 : 1, dir = film.dataset.dir + (small ? 's/' : '');
+  if (small) { canvas.width = 640; canvas.height = 724; }
+  // [scroll share, stop]: the ball rests briefly at each line and rolls between them
+  var keys = [[0, 0], [0.06, 0], [0.31, 1], [0.37, 1], [0.64, 2], [0.7, 2], [0.93, 3], [1, 3]];
+  var images = {}, bitmaps = {}, cur = 0, goal = 0, drawn = -1, dirn = 1, then = 0, running = false, dead = false, misses = 0, pad = 14;
+
+  function aim() {
+    var y = 60 - show.getBoundingClientRect().top, lead = pitch.offsetHeight, run = show.offsetHeight - lead - (innerHeight - 60);
+    if (y <= lead) return stops[0] * Math.max(0, y / lead);
+    var p = Math.min(1, (y - lead) / run), i = 1;
+    while (i < keys.length - 1 && p > keys[i][0]) i++;
+    var a = keys[i - 1], b = keys[i], k = (p - a[0]) / (b[0] - a[0]);
+    k = 0.5 * k + 0.5 * k * k * (3 - 2 * k);
+    return stops[a[1]] + (stops[b[1]] - stops[a[1]]) * k;
   }
-  function queue() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
-  var near = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting) return;
-    near.disconnect();
-    var left = N;
-    for (var i = 0; i < N; i++) (function (i) {
-      var im = new Image();
-      im.onload = function () { frames[i] = im; if (!--left) { root.classList.add('ready'); drawn = -1; queue(); } };
-      im.onerror = function () { root.classList.remove('play', 'ready'); };
-      im.src = 'img/roll/' + (i < 10 ? '0' : '') + i + '.webp';
-    })(i);
-  }, { rootMargin: '1500px' });
-  near.observe(story);
-  draw();
+  function name(f) { return dir + ('00' + f).slice(-3) + '.webp'; }
+  function fail() { dead = true; root.classList.remove('play', 'ready'); }
+  function image(f) {
+    return images[f] || (images[f] = new Promise(function (ok, no) {
+      var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = name(f);
+    }));
+  }
+  // Decode a few frames ahead and drop the ones behind, so memory stays small
+  function decode(f) {
+    if (f < 0 || f > last || bitmaps[f]) return;
+    var slot = bitmaps[f] = { bmp: null };
+    image(f).then(function (im) { return im.decode().then(function () { return createImageBitmap(im); }); }).then(function (b) {
+      if (bitmaps[f] !== slot) { b.close(); return; }
+      slot.bmp = b; wake();
+    }).catch(function () { if (drawn < 0 && ++misses > 10) fail(); });
+  }
+  function paint() {
+    var f = Math.round(cur / step) * step, best = -1, k;
+    for (k = 0; k <= pad; k++) { decode(f + k * step * dirn); if (k < 5) decode(f - k * step * dirn); }
+    for (k in bitmaps) {
+      if (Math.abs(k - f) > (pad + 6) * step) { if (bitmaps[k].bmp) bitmaps[k].bmp.close(); delete bitmaps[k]; }
+      else if (bitmaps[k].bmp && (best < 0 || Math.abs(k - f) < Math.abs(best - f))) best = +k;
+    }
+    if (best >= 0 && best !== drawn) {
+      ctx.drawImage(bitmaps[best].bmp, 0, 0, canvas.width, canvas.height);
+      if (drawn < 0) root.classList.add('ready');
+      drawn = best;
+    }
+    var on = 0;
+    for (k = 1; k < stops.length; k++) if (cur > stops[k] - 0.4 * (stops[k] - stops[k - 1])) on = k;
+    beats.forEach(function (li, i) { li.classList.toggle('on', i === on); });
+  }
+  function tick(now) {
+    if (dead) return;
+    var dt = Math.min(50, now - then); then = now;
+    var gap = goal - cur;
+    if (gap) dirn = gap > 0 ? 1 : -1;
+    cur = Math.abs(gap) < 0.05 ? goal : cur + gap * (1 - Math.exp(-dt / 120));
+    paint();
+    running = cur !== goal;
+    if (running) requestAnimationFrame(tick);
+  }
+  function wake() { if (!running) { running = true; then = performance.now() - 16; requestAnimationFrame(tick); } }
+  function moved() { goal = aim(); if (goal !== cur) wake(); }
+  addEventListener('scroll', moved, { passive: true });
+  addEventListener('resize', moved);
+  cur = goal = aim();
+  wake();
+  // Fetch the rest in order once the page itself is up
+  addEventListener('load', function () {
+    var f = 0, lanes = 6;
+    function next() { if (f > last || dead) return; var n = f; f += step; image(n).then(next, next); }
+    while (lanes--) next();
+  });
 })();
 </script>
 </body>
